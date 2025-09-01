@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos & Giovanna - 1 Ano de Amor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #ff6b6b;
+            --color-secondary: #ff8e8e;
+            --color-accent: #ffd3d3;
+            --color-dark: #333333;
+            --color-light: #fff5f5;
+            --color-white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('sua-foto-capa.jpg') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-white);
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-content {
+            animation: fadeIn 2s ease;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .header-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .contador {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .contador span {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-top: 5px;
+            color: var(--color-accent);
+        }
+        
+        .heart {
+            color: var(--color-primary);
+            animation: pulse 1.5s infinite;
+        }
+        
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+        
+        /* Seções */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            display: inline-block;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--color-primary);
+        }
+        
+        /* Nossa História */
+        #historia {
+            background-color: var(--color-white);
+        }
+        
+        .historia-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .historia-texto {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .historia-imagem {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .historia-imagem img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+        
+        .historia-imagem:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Galeria */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .galeria-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 280px;
+            cursor: pointer;
+        }
+        
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .galeria-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+        
+        .galeria-overlay i {
+            color: var(--color-white);
+            font-size: 2.5rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: var(--color-white);
+            font-size: 3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--color-primary);
+        }
+        
+        /* Mensagens */
+        #mensagens {
+            background-color: var(--color-white);
+        }
+        
+        .mensagens-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .mensagem-card {
+            background: var(--color-light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            transition: var(--transition);
+        }
+        
+        .mensagem-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .mensagem-card i {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+        
+        .mensagem-card h3 {
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, #ff6b6b, #ff8e8e);
+            color: var(--color-white);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-heart {
+            color: var(--color-accent);
+            font-size: 2rem;
+            margin: 15px 0;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .footer-dates {
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .contador {
+                font-size: 1.2rem;
+                padding: 15px;
+            }
+            
+            .contador span {
+                font-size: 1.8rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .contador {
+                font-size: 0.9rem;
+            }
+            
+            .contador span {
+                font-size: 1.4rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegação -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">C & G</div>
+            <ul class="nav-links">
+                <li><a href="#historia">Nossa História</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#mensagens">Mensagens</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <h1>Carlos & Giovanna</h1>
+            <p class="header-subtitle">Contagem do nosso namoro!<i class="fas fa-heart heart"></i></p>
+            <div class="contador">
+                Juntos há: 
+                <span id="dias">0</span> dias, 
+                <span id="horas">0</span> horas, 
+                <span id="minutos">0</span> minutos e 
+                <span id="segundos">0</span> segundos
+            </div>
+        </div>
+    </header>
+
+    <!-- Nossa História -->
+    <section id="historia">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossa História</h2>
+            </div>
+            <div class="historia-content">
+                <div class="historia-texto">
+                    <p>No dia 09 de agosto de 2024, nossas vidas se uniram em um momento mágico que jamais será esquecido. Desde aquele dia meu amor, sabíamos que nós dois iriamos ser para sempre.</p>
+                    <p>Este nosso primeiro ano foi repleto de descobertas, risadas, aprendizados e muito amor. Superamos desafios juntos, celebramos conquistas e construímos memórias que guardaremos para sempre em nossos corações.</p>
+                    <p>Cada momento ao seu lado é maravilhoso, e mal posso esperar para viver muitos outros anos ao lado da pessoa que ilumina meus dias e aquece meu coração.</p>
+                    <p> Eu te amo mais do que todas as palavras poderiam expressar meu amor.</p>
+                </div>
+                <div class="historia-imagem">
+                    <img src="fotos/foto7.jfif" alt="Nossa história">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Momentos</h2>
+            </div>
+            <div class="galeria">
+                <div class="galeria-item">
+                    <img src="fotos/foto1.jpeg" alt="Momento 1">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="fotos/foto8.jpeg" alt="Momento 2">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="fotos/foto3.jpeg" alt="Momento 3">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="fotos/foto4.jpeg" alt="Momento 4">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="fotos/foto5.jpeg" alt="Momento 5">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="fotos/foto6.jpeg" alt="Momento 6">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para imagens -->
+    <div class="modal" id="modal">
+        <span class="close-modal" id="close-modal">&times;</span>
+        <div class="modal-content">
+            <img src="" alt="" id="modal-image">
+        </div>
+    </div>
+
+    <!-- Mensagens -->
+    <section id="mensagens">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mensagens Especiais</h2>
+            </div>
+            <div class="mensagens-container">
+                <div class="mensagem-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Para Minha princesa</h3>
+                    <p>Amor da minha vida, cada dia ao seu lado é uma bênção, seu sorriso ilumina meus dias e seu amor preenche meu coração de alegria. Eu te amo hoje, amanhã e para todo o sempre.</p>
+                </div>
+                <div class="mensagem-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Nossa Jornada</h3>
+                    <p>Em apenas um ano, construímos tantas memórias lindas e mal posso esperar para ver o que o futuro nos reserva. Que venham muitos e muitos anos pela frente minha gatinha!</p>
+                </div>
+                <div class="mensagem-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Meu Amor</h3>
+                    <p>Obrigado por cada risada, cada abraço e cada momento, você é a pessoa mais especial da minha vida e eu sou grato por cada momento ao seu lado ao seu lado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>Feito com <i class="fas fa-heart footer-heart"></i> para Giovanna Caetano</p>
+            <p class="footer-dates">14/08/2024 - 14/08/2025</p>
+            <p>Por Carlos Henrique Michalak</p>
+        </div>
+    </footer>
+
+    <script>
+        // Contador de tempo
+        function atualizarContador() {
+            const inicio = new Date('2024-08-14T00:00:00');
+            const agora = new Date();
+            const diff = agora - inicio;
+
+            const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').textContent = dias;
+            document.getElementById('horas').textContent = horas;
+            document.getElementById('minutos').textContent = minutos;
+            document.getElementById('segundos').textContent = segundos;
+        }
+
+        setInterval(atualizarContador, 1000);
+        atualizarContador();
+
+        // Modal da galeria
+        const galeriaItens = document.querySelectorAll('.galeria-item');
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modal-image');
+        const closeModal = document.getElementById('close-modal');
+
+        galeriaItens.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.querySelector('img').src;
+                modalImg.src = imgSrc;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Navegação suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Efeito de revelação ao scroll
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.historia-content, .galeria-item, .mensagem-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Inicializar estilos para animação
+        document.querySelectorAll('.historia-content, .galeria-item, .mensagem-card').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(50px)';
+            element.style.transition = 'opacity 1s ease, transform 1s ease';
+        });
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
